@@ -1,0 +1,26 @@
+/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=49402 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/hadydarwichefigueredo/COMP3110Project/out/production/COMP3110Project Checker /Users/hadydarwichefigueredo/COMP3110Project/dataset/new
+Example01 (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example02 (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example03 (v1 -> v2): 7/7 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example04 (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example05 (v1 -> v2): 4/5 correct (80.00%) | CHANGE=1 SPURIOUS=0 ELIMINATE=0 SPLIT_OVERLAP=1
+Example06 (v1 -> v2): 7/7 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example07 (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example08 (v1 -> v2): 7/7 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example09 (v1 -> v2): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example10 (v1 -> v2): 8/8 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+Example11 (v1 -> v2): 5/6 correct (83.33%) | CHANGE=1 SPURIOUS=0 ELIMINATE=0
+Example12 (v1 -> v2): 6/8 correct (75.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=2
+Example13 (v1 -> v2): 8/8 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+----------------------------------------
+DATASET RESULTS: 13 comparisons evaluated, 0 skipped
+CORRECT:       86
+CHANGE:        2
+SPURIOUS:      0
+ELIMINATE:     2
+IDSWRONG:      4
+TOTAL:         90
+%Correct:      95.56%
+SPLIT_OVERLAP: 1 (included in CHANGE; review XML split policy)
+
+Process finished with exit code 0
