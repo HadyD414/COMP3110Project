@@ -1,0 +1,41 @@
+/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=49381 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/hadydarwichefigueredo/COMP3110Project/out/production/COMP3110Project Checker /Users/hadydarwichefigueredo/COMP3110Project/dataset/old
+ASTResolving (v1 -> v2): 14/18 correct (77.78%) | CHANGE=1 SPURIOUS=0 ELIMINATE=3
+ArrayReference (v1 -> v2): 11/12 correct (91.67%) | CHANGE=0 SPURIOUS=1 ELIMINATE=0
+BaseTypes (v1 -> v2): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+BaseTypes (v1 -> v3): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+BaseTypes (v1 -> v4): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+BaseTypes (v1 -> v5): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+BaseTypes (v1 -> v6): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+BaseTypes (v1 -> v7): 10/10 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+BuildPathsPropertyPage (v1 -> v2): 8/13 correct (61.54%) | CHANGE=1 SPURIOUS=2 ELIMINATE=2
+CPListLabelProvider (v1 -> v2): 8/12 correct (66.67%) | CHANGE=0 SPURIOUS=4 ELIMINATE=0
+CompilationUnitDocumentProvider (v1 -> v2): 13/17 correct (76.47%) | CHANGE=1 SPURIOUS=3 ELIMINATE=0
+DeltaProcessor (v1 -> v2): 8/12 correct (66.67%) | CHANGE=0 SPURIOUS=3 ELIMINATE=1
+DialogCustomize (v1 -> v2): 8/8 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+DirectoryDialog (v1 -> v2): 3/3 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+SKIPPED /Users/hadydarwichefigueredo/COMP3110Project/dataset/old/eclipseTest/DoubleCache.xml (v2): CHECKED != TRUE
+FontData (v1 -> v2): 10/14 correct (71.43%) | CHANGE=4 SPURIOUS=0 ELIMINATE=0
+GC (v1 -> v2): 12/13 correct (92.31%) | CHANGE=1 SPURIOUS=0 ELIMINATE=0
+GC2 (v1 -> v2): 10/11 correct (90.91%) | CHANGE=0 SPURIOUS=1 ELIMINATE=0
+JavaCodeScanner (v1 -> v2): 12/13 correct (92.31%) | CHANGE=0 SPURIOUS=1 ELIMINATE=0
+JavaModelManager (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+JavaPerspectiveFactory (v1 -> v2): 8/8 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
+PluginSearchScope (v1 -> v2): 2/8 correct (25.00%) | CHANGE=3 SPURIOUS=2 ELIMINATE=1
+RefreshLocal (v1 -> v2): 4/6 correct (66.67%) | CHANGE=2 SPURIOUS=0 ELIMINATE=0 SPLIT_OVERLAP=2
+ResourceCompareInput (v1 -> v2): 12/15 correct (80.00%) | CHANGE=1 SPURIOUS=2 ELIMINATE=0
+ResourceInfo (v1 -> v2): 11/13 correct (84.62%) | CHANGE=0 SPURIOUS=2 ELIMINATE=0
+SaveManager (v1 -> v2): 2/6 correct (33.33%) | CHANGE=2 SPURIOUS=0 ELIMINATE=2
+TabFolder (v1 -> v2): 5/12 correct (41.67%) | CHANGE=2 SPURIOUS=3 ELIMINATE=2
+asdf (v1 -> v2): 5/6 correct (83.33%) | CHANGE=0 SPURIOUS=1 ELIMINATE=0
+----------------------------------------
+DATASET RESULTS: 27 comparisons evaluated, 1 skipped
+CORRECT:       232
+CHANGE:        18
+SPURIOUS:      25
+ELIMINATE:     11
+IDSWRONG:      54
+TOTAL:         286
+%Correct:      81.12%
+SPLIT_OVERLAP: 2 (included in CHANGE; review XML split policy)
+
+Process finished with exit code 0
