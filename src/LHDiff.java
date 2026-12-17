@@ -39,29 +39,28 @@ public class LHDiff {
     }
 
     public static void main(String[] args) throws IOException {
-        //Need at least the two file names
+        //Need the two file names
         if (args.length < 2) {
-            System.out.println("Usage: java LHDiff <old file> <new file> [--all]");
+            System.out.println("Usage: java LHDiff <old file> <new file>");
             return;
         }
-        boolean showDeleted = args.length > 2 && args[2].equals("--all");
 
         List<String> oldLines = readLines(args[0]);
         List<String> newLines = readLines(args[1]);
         Map<Integer, List<Integer>> mapping = map(oldLines, newLines);
 
-        //Print every old line, adding 1 so line numbers start at 1 like normal
+        //Print a table of every old line and where it went (-1 means it was deleted)
+        System.out.printf("%-15s%s%n", "Old file line", "New file line");
         for (int i = 0; i < oldLines.size(); i++) {
             if (mapping.containsKey(i)) {
-                //Join the new lines with commas (for splits like 40-20,21,22)
+                //Join the new lines with commas (for splits like 20,21,22)
                 StringJoiner news = new StringJoiner(",");
                 for (int j : mapping.get(i)) {
                     news.add(String.valueOf(j + 1));
                 }
-                System.out.println((i + 1) + "-" + news);
-            } else if (showDeleted) {
-                //No match means the line was deleted, -1 is the same as the dataset uses
-                System.out.println((i + 1) + "--1");
+                System.out.printf("%-15d%s%n", i + 1, news);
+            } else {
+                System.out.printf("%-15d%s%n", i + 1, "-1");
             }
         }
     }
