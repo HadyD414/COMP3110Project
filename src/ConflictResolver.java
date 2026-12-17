@@ -8,8 +8,9 @@ import java.util.Set;
 //If two old lines want the same new line, whichever has a higher score gets it
 public class ConflictResolver {
 
-    //A match needs a score of at least 0.45, lower score counts as deleted
-    public static final double THRESHOLD = 0.45;
+    //A match needs a score of at least 0.60, lower score counts as deleted
+    //We tested 0.40 to 0.65 and 0.60 gave the best accuracy on the database provided
+    public static final double THRESHOLD = 0.60;
     public static void run(MatchState s, Map<Integer, List<Integer>> candidates) {
 
         //Every possible match that scores high enough, each entry is [score, old line, new line]

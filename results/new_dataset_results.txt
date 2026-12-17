@@ -1,4 +1,4 @@
-/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=49402 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/hadydarwichefigueredo/COMP3110Project/out/production/COMP3110Project Checker /Users/hadydarwichefigueredo/COMP3110Project/dataset/new
+/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/bin/java -javaagent:/Applications/IntelliJ IDEA.app/Contents/lib/idea_rt.jar=49579 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /Users/hadydarwichefigueredo/COMP3110Project/out/production/COMP3110Project Checker /Users/hadydarwichefigueredo/COMP3110Project/dataset/new
 Example01 (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
 Example02 (v1 -> v2): 6/6 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0
 Example03 (v1 -> v2): 7/7 correct (100.00%) | CHANGE=0 SPURIOUS=0 ELIMINATE=0

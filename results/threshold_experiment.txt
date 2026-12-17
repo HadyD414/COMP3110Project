@@ -1,0 +1,16 @@
+Threshold experiment (THRESHOLD in ConflictResolver.java)
+Tested on the old database provided
+Threshold    Accuracy      Correct      SPURIOUS    ELIMINATE
+0.40         80.42%        230          27          9
+0.45         81.12%        232          25          11
+0.50         82.87%        237          20          12
+0.55         84.62%        242          15          13
+0.60         85.66%        245          12          16 (BEST)
+0.65         84.97%        243          11          19
+
+The new dataset with 90 mappings: 94.44% at 0.40, 95.56% at 0.45 to 0.55
+
+Therefore:
+Lower threshold = more SPURIOUS (Deleted lines matched by mistake)
+Higher threshold = more ELIMINATE (Real lines called deleted)
+0.60 is the best balance for both.
