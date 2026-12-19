@@ -378,7 +378,7 @@ public class Checker {
         System.out.printf(Locale.ROOT, "IDSWRONG:      %d%n", score.wrong());
         System.out.printf(Locale.ROOT, "TOTAL:         %d%n", score.total());
         System.out.printf(Locale.ROOT, "%%Correct:      %.2f%%%n", score.percentCorrect());
-        System.out.printf(Locale.ROOT, "SPLIT_OVERLAP: %d (included in CHANGE; review XML split policy)%n", score.splitOverlap);
+        System.out.printf(Locale.ROOT, "SPLIT_OVERLAP: %d (included in CHANGE)%n", score.splitOverlap);
     }
 
 }
