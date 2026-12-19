@@ -1,11 +1,9 @@
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Stream;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -45,7 +43,7 @@ public class Checker {
 
         // Combine the results of another file/version into this score.
         void add(Score other) {
-
+            
             correct += other.correct;
             change += other.change;
             spurious += other.spurious;
@@ -55,11 +53,12 @@ public class Checker {
 
         // Return the total number of incorrectly mapped XML locations.
         int wrong() { return change + spurious + eliminate; }
+
         // Return the number of XML locations included in the evaluation.
         int total() { return correct + wrong(); }
+
         // Calculate the percentage of mappings that match the XML exactly.
         double percentCorrect() {
-
             return total() == 0 ? 0.0 : 100.0 * correct / total();
         }
     }
@@ -67,7 +66,7 @@ public class Checker {
     // Choose between evaluating a dataset folder or a single XML version.
     public static void main(String[] args) {
 
-        if (args.length < 1 || args.length > 2 || args[0].startsWith("--")) {
+        if (args.length < 1 || args.length > 2) {
 
             printUsage();
             return;
@@ -76,10 +75,10 @@ public class Checker {
         try {
 
             Path target = Path.of(args[0]).toAbsolutePath().normalize();
+
             if (Files.isDirectory(target)) {
 
                 if (args.length != 1) {
-
                     throw new IllegalArgumentException("A version number can only be used with a single XML file.");
                 }
 
@@ -88,14 +87,14 @@ public class Checker {
             } else if (Files.isRegularFile(target) && isXml(target)) {
 
                 int version = args.length == 2 ? Integer.parseInt(args[1]) : 2;
-                if (version < 2) {
 
+                if (version < 2) {
                     throw new IllegalArgumentException("Version must be 2 or greater.");
                 }
 
                 checkSingle(target, version);
-            } else {
 
+            } else {
                 throw new IOException("Not an existing dataset directory or XML file: " + target);
             }
 
@@ -137,7 +136,6 @@ public class Checker {
         }
 
         if (xmlFiles.isEmpty()) {
-
             System.out.println("No XML files found under: " + directory);
             return;
         }
@@ -149,32 +147,39 @@ public class Checker {
         for (Path xml : xmlFiles) {
 
             try {
-
                 Document document = parseXml(xml);
+
                 String base = baseName(xml);
 
                 for (Element version : versions(document)) {
 
                     String numberText = version.getAttribute("NUMBER");
-                    try {
 
+                    try {
                         int number = Integer.parseInt(numberText);
+
                         // Version 1 is always the original file, not a comparison target.
                         if (number <= 1) continue;
+
                         // Do not score versions that were not marked as verified.
                         if (!"TRUE".equalsIgnoreCase(version.getAttribute("CHECKED"))) {
 
                             skipped++;
+
                             System.out.printf("SKIPPED %s (v%d): CHECKED != TRUE%n", xml, number);
+
                             continue;
                         }
 
                         // Only add a version to the overall report after it was evaluated.
                         Score score = checkVersion(xml.getParent(), base, version, false);
+
                         if (score.total() == 0) {
 
                             skipped++;
+
                             System.out.printf("SKIPPED %s (v%d): no LOCATION entries%n", xml, number);
+
                             continue;
                         }
 
@@ -200,10 +205,10 @@ public class Checker {
 
         System.out.println("----------------------------------------");
         System.out.printf("DATASET RESULTS: %d comparisons evaluated, %d skipped%n", evaluated, skipped);
+
         printDetailed(overall);
 
         if (overall.total() == 0) {
-
             System.out.println("No mappings scored. Check XML content and _N.java filenames.");
         }
     }
@@ -215,12 +220,10 @@ public class Checker {
         Element version = findVersion(document, number);
 
         if (version == null) {
-
             throw new IOException("VERSION " + number + " not found in " + xml);
         }
 
         if (!"TRUE".equalsIgnoreCase(version.getAttribute("CHECKED"))) {
-
             throw new IOException("VERSION " + number + " is not CHECKED=TRUE");
         }
 
@@ -234,16 +237,18 @@ public class Checker {
     private static Score checkVersion(Path directory, String base, Element version, boolean showMistakes) throws Exception {
 
         int number = Integer.parseInt(version.getAttribute("NUMBER"));
-        Path oldFile = directory.resolve(base + "_1.java");
-        Path newFile = directory.resolve(base + "_" + number + ".java");
-        if (!Files.isRegularFile(oldFile) || !Files.isRegularFile(newFile)) {
 
+        Path oldFile = directory.resolve(base + "_1.java");
+
+        Path newFile = directory.resolve(base + "_" + number + ".java");
+
+        if (!Files.isRegularFile(oldFile) || !Files.isRegularFile(newFile)) {
             throw new IOException("Missing " + oldFile.getFileName() + " or " + newFile.getFileName());
         }
 
         // Use the same file encoding as LHDiff when reading the Java source files.
-        List<String> oldLines = Files.readAllLines(oldFile, StandardCharsets.ISO_8859_1);
-        List<String> newLines = Files.readAllLines(newFile, StandardCharsets.ISO_8859_1);
+        List<String> oldLines = LHDiff.readLines(oldFile.toString());
+        List<String> newLines = LHDiff.readLines(newFile.toString());
         Map<Integer, List<Integer>> prediction = LHDiff.map(oldLines, newLines);
 
         Score result = new Score();
@@ -264,6 +269,7 @@ public class Checker {
             // XML line numbers start at 1; LHDiff line numbers start at 0.
             List<Integer> actual = prediction.get(original - 1); 
             Outcome outcome = classify(expected, actual);
+
             // Flag a multi-line prediction that contains the expected destination.
             boolean splitOverlap = outcome == Outcome.CHANGE 
                          && expected > 0 && actual != null
@@ -305,13 +311,16 @@ public class Checker {
     // Return true if a file path has an XML extension (case-insensitive).
     private static boolean isXml(Path path) {
 
-        return path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".xml");
+        String name = path.getFileName().toString();
+
+        return name.toLowerCase().endsWith(".xml");
     }
 
     // Remove the .xml suffix to locate matching _1.java and _N.java files.
     private static String baseName(Path xml) {
 
         String filename = xml.getFileName().toString();
+
         return filename.substring(0, filename.length() - 4);
     }
 
@@ -322,7 +331,6 @@ public class Checker {
         NodeList nodes = doc.getElementsByTagName("VERSION");
 
         for (int i = 0; i < nodes.getLength(); i++) {
-
             list.add((Element) nodes.item(i));
         }
 
@@ -336,7 +344,6 @@ public class Checker {
         for (Element version : versions(doc)) {
 
             if (wanted == Integer.parseInt(version.getAttribute("NUMBER"))) {
-
                 return version;
             }
         }
@@ -348,6 +355,7 @@ public class Checker {
     private static Document parseXml(Path file) throws Exception {
 
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
         return factory.newDocumentBuilder().parse(file.toFile());
     }
 
@@ -355,15 +363,18 @@ public class Checker {
     private static String readable(List<Integer> values) {
 
         if (values == null || values.isEmpty()) return "-1";
+
         List<String> result = new ArrayList<>();
+
         for (int value : values) result.add(Integer.toString(value + 1));
+
         return String.join(",", result);
     }
 
     // Print a one-line summary for one file/version comparison.
     private static void printCompact(String test, Score score) {
 
-        System.out.printf(Locale.ROOT, "%s: %d/%d correct (%.2f%%) | CHANGE=%d SPURIOUS=%d ELIMINATE=%d%s%n",
+        System.out.printf("%s: %d/%d correct (%.2f%%) | CHANGE=%d SPURIOUS=%d ELIMINATE=%d%s%n",
                 test, score.correct, score.total(), score.percentCorrect(), score.change, score.spurious, score.eliminate,
                 score.splitOverlap > 0 ? " SPLIT_OVERLAP=" + score.splitOverlap : "");
     }
@@ -371,14 +382,14 @@ public class Checker {
     // Print a breakdown of correct mappings, error categories, and accuracy.
     private static void printDetailed(Score score) {
 
-        System.out.printf(Locale.ROOT, "CORRECT:       %d%n", score.correct);
-        System.out.printf(Locale.ROOT, "CHANGE:        %d%n", score.change);
-        System.out.printf(Locale.ROOT, "SPURIOUS:      %d%n", score.spurious);
-        System.out.printf(Locale.ROOT, "ELIMINATE:     %d%n", score.eliminate);
-        System.out.printf(Locale.ROOT, "IDSWRONG:      %d%n", score.wrong());
-        System.out.printf(Locale.ROOT, "TOTAL:         %d%n", score.total());
-        System.out.printf(Locale.ROOT, "%%Correct:      %.2f%%%n", score.percentCorrect());
-        System.out.printf(Locale.ROOT, "SPLIT_OVERLAP: %d (included in CHANGE)%n", score.splitOverlap);
+        System.out.printf("CORRECT:       %d%n", score.correct);
+        System.out.printf("CHANGE:        %d%n", score.change);
+        System.out.printf("SPURIOUS:      %d%n", score.spurious);
+        System.out.printf("ELIMINATE:     %d%n", score.eliminate);
+        System.out.printf("IDSWRONG:      %d%n", score.wrong());
+        System.out.printf("TOTAL:         %d%n", score.total());
+        System.out.printf("%%Correct:      %.2f%%%n", score.percentCorrect());
+        System.out.printf("SPLIT_OVERLAP: %d (included in CHANGE)%n", score.splitOverlap);
     }
 
 }
