@@ -21,6 +21,6 @@ ELIMINATE:     2
 IDSWRONG:      4
 TOTAL:         90
 %Correct:      95.56%
-SPLIT_OVERLAP: 1 (included in CHANGE; review XML split policy)
+SPLIT_OVERLAP: 1 (included in CHANGE)
 
 Process finished with exit code 0
