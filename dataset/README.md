@@ -9,6 +9,7 @@ git clone dataset/BugFinder_Demo.bundle dataset/BugFinder_Demo
 2. Compile and run the Bug Finder.
 
 javac src/*.java
+
 java -cp src BugFinder dataset/BugFinder_Demo
 
 Expected result:
